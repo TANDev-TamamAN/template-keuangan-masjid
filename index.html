@@ -1,0 +1,1180 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Transparansi Keuangan Masjid</title>
+    <meta name="description" content="Portal transparansi keuangan masjid.">
+    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+
+    <style>
+        :root {
+            --primary: #0f5132;
+            --primary-dark: #0a3622;
+            --accent: #d4af37;
+            --bg: #f4f6f9;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #d1d5db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            background: white;
+            overflow: hidden;
+        }
+
+        .kop-surat {
+            width: 100%;
+            aspect-ratio: 2040 / 528;
+            background: #052618 url("assets/img/banner-masjid.webp") center / 100% 100% no-repeat;
+            border-bottom: 3px solid var(--accent);
+            box-shadow: 0 4px 15px rgba(0,0,0,.25);
+            text-align: center;
+            padding: 15px;
+        }
+
+        .kop-surat h1,
+        .kop-surat h2,
+        .kop-surat p {
+            display: none;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: linear-gradient(180deg,#06291a,#0a3b25);
+            border-bottom: 3px solid var(--accent);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 13px 16px;
+            background: transparent;
+            border: 0;
+            border-right: 1px solid rgba(212,175,55,.28);
+            border-radius: 0;
+            color: #e5e7eb;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            background: rgba(212,175,55,.14);
+        }
+
+        .tab-btn.active {
+            background: #fff;
+            color: var(--primary-dark);
+            box-shadow: inset 0 4px 0 var(--accent);
+        }
+
+        .tab-icon { font-size: 16px; }
+
+        .readme-container {
+            display: none;
+            max-width: 900px;
+            margin: auto;
+            padding: 24px 28px;
+            line-height: 1.7;
+        }
+
+        .readme-container h1,
+        .readme-container h2,
+        .readme-container h3 {
+            color: var(--primary-dark);
+            margin: 18px 0 8px;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 4px;
+        }
+
+        .readme-container p { margin-bottom: 10px; }
+        .readme-container ul,
+        .readme-container ol {
+            padding-left: 22px;
+            margin-bottom: 12px;
+        }
+
+        .readme-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .readme-container blockquote {
+            border-left: 4px solid var(--accent);
+            background: #fffbeb;
+            padding: 10px 14px;
+            margin: 10px 0;
+        }
+
+        .readme-container pre {
+            background: #f3f4f6;
+            padding: 12px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 28px;
+            background: #f1f5f3;
+            border-bottom: 1px solid #d1d9d4;
+        }
+
+        .select-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .select-group label {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        select {
+            padding: 8px 12px;
+            border: 1.5px solid #b6c4bc;
+            border-radius: 7px;
+            font-size: 14px;
+            background: white;
+            min-width: 240px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            padding: 9px 15px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .btn-wa {
+            background: #25d366;
+            color: white;
+            border-color: #128c7e;
+        }
+
+        .btn-print {
+            background: linear-gradient(180deg,#13653f,#07321f);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 12px;
+            padding: 14px 28px 6px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #dce3df;
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 10px 14px;
+            box-shadow: 0 2px 5px rgba(0,0,0,.04);
+        }
+
+        .card.masuk { border-left-color: #16a34a; }
+        .card.keluar { border-left-color: #dc2626; }
+        .card.sisa {
+            border-left-color: var(--accent);
+            background: #fffdf5;
+        }
+
+        .card-title {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 3px;
+            text-transform: uppercase;
+        }
+
+        .card-value {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .card.masuk .card-value { color: #15803d; }
+        .card.keluar .card-value { color: #b91c1c; }
+        .card.sisa .card-value { color: #15803d; }
+
+        .table-section { padding: 14px 28px 24px; }
+
+        .table-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .table-header-bar h3 {
+            font-size: 16px;
+            color: var(--primary-dark);
+        }
+
+        .search-box {
+            padding: 7px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 13px;
+            width: 240px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        thead {
+            background: linear-gradient(180deg,#0f5132,#093822);
+            color: white;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e5e7eb;
+            border-right: 1px solid #e5e7eb;
+        }
+
+        th {
+            text-align: center;
+            font-size: 12px;
+        }
+
+        tbody tr:nth-child(even) { background: #f9fafb; }
+        tbody tr:hover { background: #f0fdf4; }
+
+        .text-center { text-align: center; }
+        .text-right {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .text-masuk { color: #15803d; font-weight: 600; }
+        .text-keluar { color: #b91c1c; font-weight: 600; }
+        .text-sisa { font-weight: 600; }
+
+        tfoot tr {
+            background: #f3f4f6;
+            font-weight: 700;
+            border-top: 2px solid var(--primary);
+        }
+
+        .footer-note {
+            padding: 0 28px 20px;
+            font-size: 12px;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .signature-section {
+            display: none;
+            padding: 20px 40px 30px;
+            justify-content: space-between;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .sig-box { width: 220px; }
+        .sig-space { height: 65px; }
+        .sig-line {
+            border-bottom: 1px solid #111827;
+            font-weight: 700;
+            padding-bottom: 2px;
+        }
+
+        #toast-loading {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg,#0d3b2e,#145340);
+            color: #f5e6c4;
+            border: 1px solid var(--accent);
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 8px 20px rgba(0,0,0,.25);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            z-index: 9999;
+            transition: opacity .4s, transform .4s;
+        }
+
+        .spinner-emas {
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid rgba(212,175,55,.3);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: putar .8s linear infinite;
+        }
+
+        @keyframes putar {
+            to { transform: rotate(360deg); }
+        }
+
+        .toast-sembunyi {
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%,20px) !important;
+        }
+
+        @media screen and (max-width:768px) {
+            .kop-surat {
+                aspect-ratio: 1080 / 450;
+                background-image: url("assets/img/banner-masjid-hp.webp");
+                border-bottom-width: 2px;
+            }
+
+            .container { padding-bottom: 78px; }
+
+            .nav-tabs {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                z-index: 1000;
+                display: grid;
+                grid-template-columns: repeat(4,1fr);
+                background: linear-gradient(180deg,#07311f,#041c12);
+                border-top: 2px solid var(--accent);
+                border-bottom: 0;
+                box-shadow: 0 -4px 18px rgba(0,0,0,.25);
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+
+            .tab-btn {
+                flex-direction: column;
+                gap: 4px;
+                padding: 9px 4px;
+                font-size: 10px;
+                color: #a7c4b5;
+                white-space: normal;
+                text-align: center;
+                border: 0;
+            }
+
+            .tab-btn.active {
+                background: rgba(212,175,55,.12);
+                color: #f3e5ab;
+                box-shadow: inset 0 3px 0 var(--accent);
+            }
+
+            .tab-icon { font-size: 18px; }
+
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 14px 16px;
+            }
+
+            .select-group {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 6px;
+            }
+
+            select { width: 100%; min-width: 0; }
+
+            .btn-group {
+                display: grid;
+                grid-template-columns: repeat(2,1fr);
+                gap: 8px;
+            }
+
+            .btn-group button { width: 100%; }
+
+            .summary-grid {
+                grid-template-columns: repeat(2,1fr);
+                padding: 14px 16px 8px;
+                gap: 10px;
+            }
+
+            .card { padding: 11px 12px; }
+            .card-title { font-size: 10px; }
+            .card-value { font-size: 15px; }
+
+            .table-section { padding: 12px 16px 20px; }
+
+            .table-header-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .table-header-bar h3 { font-size: 14px; }
+            .search-box { width: 100%; }
+            table { min-width: 600px; font-size: 12px; }
+            th, td { padding: 8px 10px; }
+
+            .readme-container { padding: 18px 16px; }
+            .footer-note { padding: 0 16px 20px; }
+
+            #toast-loading {
+                bottom: 76px;
+                max-width: 92vw;
+                font-size: 12px;
+            }
+        }
+
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
+
+            body { background: white !important; color: black !important; }
+
+            .container {
+                background: white !important;
+                box-shadow: none;
+                padding-bottom: 0;
+            }
+
+            .kop-surat {
+                background: white !important;
+                background-image: none !important;
+                color: black !important;
+                border-bottom: 2px solid black;
+                padding: 10px 0 14px;
+                text-align: center;
+                aspect-ratio: auto !important;
+                box-shadow: none;
+            }
+
+            .kop-surat h1,
+            .kop-surat h2,
+            .kop-surat p {
+                display: block !important;
+                color: black !important;
+            }
+
+            .nav-tabs,
+            .toolbar,
+            .search-box,
+            #toast-loading,
+            .readme-container {
+                display: none !important;
+            }
+
+            .summary-grid {
+                display: grid !important;
+                grid-template-columns: repeat(4,1fr) !important;
+                padding: 12px 0;
+                gap: 8px;
+            }
+
+            .card {
+                border: 1px solid #999;
+                background: white !important;
+                box-shadow: none;
+                padding: 7px 9px;
+            }
+
+            .card-title { font-size: 9px; color: #555 !important; }
+            .card-value { font-size: 12px; color: black !important; }
+            .table-section { padding: 8px 0; }
+            table { font-size: 10px; }
+            th, td { padding: 5px 8px; border: 1px solid #666; }
+
+            thead {
+                background: #e5e7eb !important;
+                color: black !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .signature-section {
+                display: flex !important;
+                page-break-inside: avoid;
+            }
+
+            .footer-note { padding: 8px 0; font-size: 10px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="kop-surat">
+        <h1 id="namaPengelola">Pengelola</h1>
+        <h2 id="namaMasjid">Masjid Jamie Al-Ikhlas</h2>
+        <p id="alamatMasjid"></p>
+    </header>
+
+    <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="pindahTab('kas',this)">
+            <span class="tab-icon">🕌</span>
+            <span id="tabKas">Kas Jum'at</span>
+        </button>
+
+        <button class="tab-btn" onclick="pindahTab('wakaf',this)">
+            <span class="tab-icon">📜</span>
+            <span id="tabWakaf">Keuangan Wakaf</span>
+        </button>
+
+        <button class="tab-btn" onclick="pindahTab('kematian',this)">
+            <span class="tab-icon">🤲</span>
+            <span id="tabKematian">Keuangan Kematian</span>
+        </button>
+
+        <button class="tab-btn" onclick="pindahTab('info',this)">
+            <span class="tab-icon">ℹ️</span>
+            <span id="tabInfo">Aset Wakaf & Info</span>
+        </button>
+    </nav>
+
+    <div id="areaReadme" class="readme-container">
+        Memuat profil masjid...
+    </div>
+
+    <div id="areaKeuangan">
+
+        <div class="toolbar">
+            <div class="select-group">
+                <label id="labelPilihLembar" for="pilihLembar">
+                    Pilih Arsip Lembar:
+                </label>
+                <select id="pilihLembar" onchange="gantiLembar()"></select>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-wa" onclick="bagikanWhatsApp()">
+                    <span>☘</span>
+                    <span id="labelShare">Bagikan ke WA</span>
+                </button>
+
+                <button class="btn-print" onclick="window.print()">
+                    <span>🖨</span>
+                    <span id="labelPrint">Cetak / PDF</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="summary-grid">
+            <div class="card">
+                <div class="card-title" id="labelSaldoAwal">Saldo Awal Lembar</div>
+                <div class="card-value" id="valSaldoAwal">Rp 0</div>
+            </div>
+
+            <div class="card masuk">
+                <div class="card-title" id="labelTotalMasuk">Total Pemasukan</div>
+                <div class="card-value" id="valTotalMasuk">Rp 0</div>
+            </div>
+
+            <div class="card keluar">
+                <div class="card-title" id="labelTotalKeluar">Total Pengeluaran</div>
+                <div class="card-value" id="valTotalKeluar">Rp 0</div>
+            </div>
+
+            <div class="card sisa">
+                <div class="card-title" id="labelSaldoAkhir">Saldo Akhir</div>
+                <div class="card-value" id="valSaldoAkhir">Rp 0</div>
+            </div>
+        </div>
+
+        <div class="table-section">
+            <div class="table-header-bar">
+                <h3 id="judulPeriode">Rincian Transaksi Kas Jum'at</h3>
+                <input
+                    type="text"
+                    id="cariInput"
+                    class="search-box"
+                    placeholder="Cari uraian atau tanggal..."
+                    oninput="filterTabel()"
+                >
+            </div>
+
+            <div class="table-responsive">
+                <table id="tabelKas">
+                    <thead>
+                        <tr>
+                            <th style="width:50px">NO</th>
+                            <th style="width:115px">TGL-BLN-THN</th>
+                            <th>URAIAN</th>
+                            <th style="width:130px">MASUK (RP)</th>
+                            <th style="width:130px">KELUAR (RP)</th>
+                            <th style="width:140px">SISA SALDO (RP)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="isiTabel"></tbody>
+
+                    <tfoot>
+                        <tr>
+                            <td colspan="3" class="text-right" id="labelTotalRekap">
+                                TOTAL REKAPITULASI LEMBAR INI
+                            </td>
+                            <td class="text-right text-masuk" id="footMasuk">0</td>
+                            <td class="text-right text-keluar" id="footKeluar">0</td>
+                            <td class="text-right text-sisa" id="footSisa">0</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <span id="teksFooter">
+                * Dicetak dari Sistem Informasi Keuangan Digital.
+            </span>
+            <span id="statusData">
+                Status: Sesuaikan dengan buku manual.
+            </span>
+        </div>
+
+        <div class="signature-section">
+            <div class="sig-box">
+                <div id="labelMengetahui">Mengetahui,</div>
+                <div><strong id="labelKetua">Ketua Pengelola Masjid</strong></div>
+                <div class="sig-space"></div>
+                <div class="sig-line">( ........................................ )</div>
+            </div>
+
+            <div class="sig-box">
+                <div>
+                    <span id="labelTempatTanggal">Kota Anda, </span>
+                    <span id="tglCetak"></span>
+                </div>
+                <div><strong id="labelBendahara">Bendahara</strong></div>
+                <div class="sig-space"></div>
+                <div class="sig-line">( ........................................ )</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="toast-loading">
+    <div class="spinner-emas" id="toast-spinner"></div>
+    <span id="toast-teks">Memuat laporan...</span>
+</div>
+
+<script>
+    "use strict";
+
+    let CONFIG = {};
+    let tabAktif = "kas";
+    let dataAktif = null;
+    let cacheDaftar = { kas: [], wakaf: [] };
+    let cacheData = { kas: {}, wakaf: {}, kematian: null };
+    let profilDimuat = false;
+
+    const $ = id => document.getElementById(id);
+
+    function formatAngka(num) {
+        return Number(num || 0).toLocaleString("id-ID");
+    }
+
+    function formatRupiah(num) {
+        return (CONFIG.umum?.mataUang || "Rp") + " " + formatAngka(num);
+    }
+
+    function setText(id, value) {
+        if ($(id) && value !== undefined && value !== null) {
+            $(id).textContent = value;
+        }
+    }
+
+    function tampilkanPesanTabel(pesan) {
+        const tbody = $("isiTabel");
+        tbody.replaceChildren();
+
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+
+        td.colSpan = 6;
+        td.className = "text-center";
+        td.style.padding = "20px";
+        td.textContent = pesan;
+
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+    }
+
+    function tampilkanToast(pesan, sukses = false) {
+        $("toast-teks").textContent = pesan;
+        $("toast-spinner").style.display = sukses ? "none" : "block";
+        $("toast-loading").classList.remove("toast-sembunyi");
+    }
+
+    function selesaiLoading(pesan) {
+        tampilkanToast(pesan || CONFIG.teks?.loadingSelesai || "Data berhasil dimuat.", true);
+
+        setTimeout(() => {
+            $("toast-loading").classList.add("toast-sembunyi");
+        }, 2000);
+    }
+
+    async function ambilJSON(url) {
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error("Gagal memuat " + url);
+        }
+        return response.json();
+    }
+
+    async function terapkanKonfigurasi() {
+        CONFIG = await ambilJSON("config.json");
+
+        const identitas = CONFIG.identitas || {};
+        const label = CONFIG.label || {};
+        const teks = CONFIG.teks || {};
+
+        document.title = identitas.judulBrowser || "Portal Transparansi Keuangan Masjid";
+
+        setText("namaPengelola", identitas.namaPengelola || "Pengelola");
+        setText("namaMasjid", identitas.namaMasjid || "Nama Masjid");
+        setText("alamatMasjid", identitas.alamat || "");
+
+        setText("tabKas", label.kas || "Kas Jum'at");
+        setText("tabWakaf", label.wakaf || "Keuangan Wakaf");
+        setText("tabKematian", label.kematian || "Keuangan Kematian");
+        setText("tabInfo", label.info || "Aset Wakaf & Info");
+
+        setText("labelPilihLembar", teks.pilihLembar || "Pilih Arsip Lembar:");
+        setText("labelShare", teks.tombolShare || "Bagikan ke WA");
+        setText("labelPrint", teks.tombolCetak || "Cetak / PDF");
+
+        setText("labelSaldoAwal", teks.saldoAwal || "Saldo Awal Lembar");
+        setText("labelTotalMasuk", teks.totalMasuk || "Total Pemasukan");
+        setText("labelTotalKeluar", teks.totalKeluar || "Total Pengeluaran");
+        setText("labelSaldoAkhir", teks.saldoAkhir || "Saldo Akhir");
+
+        setText("labelTotalRekap", teks.totalRekap || "TOTAL REKAPITULASI LEMBAR INI");
+        setText("teksFooter", teks.footer || "");
+        setText("statusData", teks.statusData || "");
+
+        setText("labelMengetahui", teks.mengetahui || "Mengetahui,");
+        setText("labelKetua", identitas.jabatanKetua || "Ketua Pengelola Masjid");
+        setText("labelTempatTanggal", identitas.tempatCetak || "");
+        
+        $("cariInput").placeholder = teks.placeholderCari || "Cari uraian atau tanggal...";
+        $("judulPeriode").textContent = label.judulKas || "Rincian Transaksi Kas";
+
+        const tanggal = new Date();
+        setText("tglCetak", tanggal.toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        }));
+    }
+
+    async function muatDataDaftar(kategori) {
+        const daftar = await ambilJSON(`data/${kategori}/daftar.json`);
+
+        if (!Array.isArray(daftar)) {
+            throw new Error("Format daftar " + kategori + " tidak valid.");
+        }
+
+        cacheDaftar[kategori] = daftar.map((item, index) => ({
+            id: item.id || item.file || `${kategori}-${index + 1}`,
+            judul: item.judul || item.file || "Lembar " + (index + 1),
+            file: item.file
+        }));
+
+        await Promise.all(cacheDaftar[kategori].map(async item => {
+            if (!item.file) return;
+
+            try {
+                const data = await ambilJSON(`data/${kategori}/${item.file}`);
+                data.id = data.id || item.id;
+                cacheData[kategori][item.id] = data;
+            } catch (error) {
+                console.error(error);
+            }
+        }));
+    }
+
+    async function muatDataJSON() {
+        tampilkanToast("Memuat konfigurasi dan laporan...");
+
+        try {
+            await terapkanKonfigurasi();
+        } catch (error) {
+            console.error(error);
+            tampilkanToast("Gagal memuat config.json.", true);
+            return;
+        }
+
+        const tugasKas = muatDataDaftar("kas")
+            .catch(error => console.error("Data kas:", error));
+
+        const tugasWakaf = muatDataDaftar("wakaf")
+            .catch(error => console.error("Data wakaf:", error));
+
+        const tugasKematian = ambilJSON("data/kematian.json")
+            .then(data => {
+                cacheData.kematian = data;
+                cacheData.kematian.id = "kematian";
+            })
+            .catch(error => console.error("Data kematian:", error));
+
+        await tugasKas;
+        inisialisasi();
+
+        selesaiLoading("Laporan kas berhasil dimuat.");
+
+        await Promise.all([tugasWakaf, tugasKematian]);
+
+        if (tabAktif !== "kas") {
+            inisialisasi();
+        }
+    }
+
+    function pindahTab(namaTab, elemenBtn) {
+        tabAktif = namaTab;
+
+        document.querySelectorAll(".tab-btn").forEach(button => {
+            button.classList.remove("active");
+        });
+
+        if (elemenBtn) elemenBtn.classList.add("active");
+
+        if (namaTab === "info") {
+            $("areaKeuangan").style.display = "none";
+            $("areaReadme").style.display = "block";
+            muatProfil();
+        } else {
+            $("areaKeuangan").style.display = "block";
+            $("areaReadme").style.display = "none";
+            inisialisasi();
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    function renderMarkdownSederhana(md) {
+        const lines = String(md).split("\n");
+        const output = [];
+        let listAktif = false;
+
+        function tutupList() {
+            if (listAktif) {
+                output.push("</ul>");
+                listAktif = false;
+            }
+        }
+
+        lines.forEach(line => {
+            const trimmed = line.trim();
+
+            if (!trimmed) {
+                tutupList();
+                return;
+            }
+
+            if (/^### /.test(trimmed)) {
+                tutupList();
+                output.push("<h3>" + escapeHTML(trimmed.slice(4)) + "</h3>");
+            } else if (/^## /.test(trimmed)) {
+                tutupList();
+                output.push("<h2>" + escapeHTML(trimmed.slice(3)) + "</h2>");
+            } else if (/^# /.test(trimmed)) {
+                tutupList();
+                output.push("<h1>" + escapeHTML(trimmed.slice(2)) + "</h1>");
+            } else if (/^---+$/.test(trimmed)) {
+                tutupList();
+                output.push("<hr>");
+            } else if (/^> /.test(trimmed)) {
+                tutupList();
+                output.push("<blockquote>" + escapeHTML(trimmed.slice(2)) + "</blockquote>");
+            } else if (/^[-*] /.test(trimmed)) {
+                if (!listAktif) {
+                    output.push("<ul>");
+                    listAktif = true;
+                }
+                output.push("<li>" + escapeHTML(trimmed.slice(2)) + "</li>");
+            } else if (/^!\[.*\]\(.*\)$/.test(trimmed)) {
+                tutupList();
+                const match = trimmed.match(/^!\[(.*?)\]\((.*?)\)$/);
+                if (match) {
+                    const src = match[2];
+                    if (/^(assets\/img\/|https:\/\/)/.test(src)) {
+                        output.push(
+                            '<p><img src="' + escapeHTML(src) +
+                            '" alt="' + escapeHTML(match[1]) + '"></p>'
+                        );
+                    }
+                }
+            } else {
+                tutupList();
+                let content = escapeHTML(trimmed);
+                content = content.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+                content = content.replace(/\*(.*?)\*/g, "<em>$1</em>");
+                output.push("<p>" + content + "</p>");
+            }
+        });
+
+        tutupList();
+        return output.join("\n");
+    }
+
+    async function muatProfil() {
+        if (profilDimuat) return;
+
+        const box = $("areaReadme");
+        box.textContent = "Memuat profil masjid...";
+
+        try {
+            const response = await fetch("profil-masjid.md");
+            if (!response.ok) throw new Error("Profil tidak ditemukan.");
+
+            const markdown = await response.text();
+            box.innerHTML = renderMarkdownSederhana(markdown);
+            profilDimuat = true;
+        } catch (error) {
+            console.error(error);
+            box.textContent = "Gagal memuat profil-masjid.md.";
+        }
+    }
+
+    function inisialisasi() {
+        const selectGroup = document.querySelector(".select-group");
+        const select = $("pilihLembar");
+        const labelBendahara = $("labelBendahara");
+        const label = CONFIG.label || {};
+
+        if (tabAktif === "kematian") {
+            selectGroup.style.display = "none";
+            labelBendahara.textContent = label.bendaharaKematian || "Bendahara Dana Kematian";
+
+            const lembar = cacheData.kematian;
+
+            if (!lembar) {
+                tampilkanPesanTabel("File data/kematian.json belum tersedia.");
+                resetRingkasan();
+                return;
+            }
+
+            dataAktif = lembar;
+            $("judulPeriode").textContent =
+                (label.judulKematian || "Rincian Dana Kematian") +
+                " — " + (lembar.periode || "Semua Periode");
+
+            $("cariInput").value = "";
+            renderTabel(lembar);
+            return;
+        }
+
+        selectGroup.style.display = "flex";
+
+        const kategori = tabAktif;
+        const daftar = cacheDaftar[kategori] || [];
+
+        labelBendahara.textContent = kategori === "kas"
+            ? (label.bendaharaKas || "Bendahara Kas")
+            : (label.bendaharaWakaf || "Bendahara Wakaf");
+
+        if (!daftar.length) {
+            select.innerHTML = "";
+            const option = document.createElement("option");
+            option.textContent = "Belum ada data";
+            select.appendChild(option);
+
+            tampilkanPesanTabel(`Data ${kategori} belum tersedia.`);
+            resetRingkasan();
+            return;
+        }
+
+        select.innerHTML = "";
+
+        daftar.forEach(item => {
+            const option = document.createElement("option");
+            option.value = item.id;
+            option.textContent = item.judul;
+            select.appendChild(option);
+        });
+
+        select.selectedIndex = daftar.length - 1;
+        gantiLembar();
+    }
+
+    function gantiLembar() {
+        const id = $("pilihLembar").value;
+        const lembar = cacheData[tabAktif]?.[id];
+
+        if (!lembar) {
+            tampilkanPesanTabel("Data lembar belum dimuat.");
+            resetRingkasan();
+            return;
+        }
+
+        dataAktif = lembar;
+
+        const label = CONFIG.label || {};
+        const judul = tabAktif === "wakaf"
+            ? (label.judulWakaf || "Rincian Keuangan Wakaf")
+            : (label.judulKas || "Rincian Transaksi Kas");
+
+        $("judulPeriode").textContent =
+            judul + " — " + (lembar.periode || "");
+
+        $("cariInput").value = "";
+        renderTabel(lembar);
+    }
+
+    function resetRingkasan() {
+        $("valSaldoAwal").textContent = formatRupiah(0);
+        $("valTotalMasuk").textContent = formatRupiah(0);
+        $("valTotalKeluar").textContent = formatRupiah(0);
+        $("valSaldoAkhir").textContent = formatRupiah(0);
+
+        $("footMasuk").textContent = "0";
+        $("footKeluar").textContent = "0";
+        $("footSisa").textContent = "0";
+    }
+
+    function renderTabel(lembar) {
+        const tbody = $("isiTabel");
+        tbody.replaceChildren();
+
+        const transaksi = Array.isArray(lembar.transaksi)
+            ? lembar.transaksi : [];
+
+        let saldoBerjalan = Number(lembar.saldo_awal) || 0;
+        let totalMasuk = 0;
+        let totalKeluar = 0;
+
+        transaksi.forEach(row => {
+            const masuk = Number(row.masuk) || 0;
+            const keluar = Number(row.keluar) || 0;
+
+            saldoBerjalan += masuk - keluar;
+            totalMasuk += masuk;
+            totalKeluar += keluar;
+
+            const tr = document.createElement("tr");
+
+            const values = [
+                { text: row.no || "", className: "text-center" },
+                { text: row.tanggal || "", className: "text-center" },
+                { text: row.uraian || "", className: "" },
+                { text: formatAngka(masuk), className: "text-right text-masuk" },
+                { text: formatAngka(keluar), className: "text-right text-keluar" },
+                { text: formatAngka(saldoBerjalan), className: "text-right text-sisa" }
+            ];
+
+            values.forEach(value => {
+                const td = document.createElement("td");
+                td.textContent = value.text;
+                td.className = value.className;
+                tr.appendChild(td);
+            });
+
+            tbody.appendChild(tr);
+        });
+
+        if (!transaksi.length) {
+            tampilkanPesanTabel("Belum ada transaksi pada lembar ini.");
+        }
+
+        $("valSaldoAwal").textContent = formatRupiah(lembar.saldo_awal);
+        $("valTotalMasuk").textContent = formatRupiah(totalMasuk);
+        $("valTotalKeluar").textContent = formatRupiah(totalKeluar);
+        $("valSaldoAkhir").textContent = formatRupiah(saldoBerjalan);
+
+        $("footMasuk").textContent = formatAngka(totalMasuk);
+        $("footKeluar").textContent = formatAngka(totalKeluar);
+        $("footSisa").textContent = formatAngka(saldoBerjalan);
+    }
+
+    function filterTabel() {
+        const keyword = $("cariInput").value.toLowerCase();
+
+        document.querySelectorAll("#isiTabel tr").forEach(row => {
+            row.style.display = row.textContent.toLowerCase().includes(keyword)
+                ? "" : "none";
+        });
+    }
+
+    function bagikanWhatsApp() {
+        const identitas = CONFIG.identitas || {};
+        const share = CONFIG.share || {};
+
+        const template = share.pesan ||
+            "Portal Transparansi Keuangan {namaMasjid}\n\nLihat informasi dan laporan melalui tautan berikut:\n{url}";
+
+        const pesan = template
+            .replaceAll("{namaMasjid}", identitas.namaMasjid || "Masjid")
+            .replaceAll("{alamat}", identitas.alamat || "")
+            .replaceAll("{periode}", $("judulPeriode").textContent)
+            .replaceAll("{url}", window.location.href);
+
+        window.open(
+            "https://wa.me/?text=" + encodeURIComponent(pesan),
+            "_blank",
+            "noopener"
+        );
+    }
+
+    window.addEventListener("DOMContentLoaded", muatDataJSON);
+</script>
+
+</body>
+</html>
