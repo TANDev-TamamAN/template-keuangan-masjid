@@ -1,0 +1,55 @@
+
+{
+    "identitas": {
+        "judulBrowser": "Portal Transparansi Keuangan - Masjid Jamie Al-Ikhlas",
+        "namaPengelola": "Pengelola",
+        "namaMasjid": "Masjid Jamie Al-Ikhlas",
+        "alamat": "Jl. Contoh No. 123, Kota Anda",
+        "jabatanKetua": "Ketua Pengelola Masjid",
+        "tempatCetak": "Kota Anda,"
+    },
+
+    "umum": {
+        "mataUang": "Rp"
+    },
+
+    "label": {
+        "kas": "Kas Jum'at",
+        "wakaf": "Keuangan Wakaf",
+        "kematian": "Keuangan Kematian",
+        "info": "Aset Wakaf & Info",
+
+        "judulKas": "Rincian Transaksi Kas Jum'at",
+        "judulWakaf": "Rincian Keuangan Wakaf",
+        "judulKematian": "Rincian Dana Kematian",
+
+        "bendaharaKas": "Bendahara Kas Jum'at",
+        "bendaharaWakaf": "Bendahara Wakaf",
+        "bendaharaKematian": "Bendahara Dana Kematian"
+    },
+
+    "teks": {
+        "pilihLembar": "Pilih Arsip Lembar:",
+        "tombolShare": "Bagikan ke WA",
+        "tombolCetak": "Cetak / PDF",
+
+        "saldoAwal": "Saldo Awal Lembar",
+        "totalMasuk": "Total Pemasukan",
+        "totalKeluar": "Total Pengeluaran",
+        "saldoAkhir": "Saldo Akhir",
+
+        "totalRekap": "TOTAL REKAPITULASI LEMBAR INI",
+
+        "placeholderCari": "Cari uraian atau tanggal...",
+
+        "footer": "* Dicetak dari Sistem Informasi Keuangan Digital Pengelola Masjid.",
+        "statusData": "Status: Sesuaikan dengan buku kas manual.",
+
+        "mengetahui": "Mengetahui,",
+        "loadingSelesai": "Data laporan berhasil dimuat."
+    },
+
+    "share": {
+        "pesan": "Assalamu'alaikum Wr. Wb.\n\nPortal Transparansi Keuangan {namaMasjid}\n{alamat}\n\nBerikut informasi dan laporan keuangan masjid:\n\n{periode}\n\nSilakan kunjungi tautan berikut:\n{url}\n\nTerima kasih."
+    }
+}
