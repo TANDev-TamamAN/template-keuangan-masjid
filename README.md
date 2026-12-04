@@ -27,13 +27,13 @@ portal-masjid/
     │
     ├── kas/
     │   ├── daftar.json
-    │   ├── kas-2026-01.json
-    │   └── kas-2026-02.json
+    │   ├── kas-1.json
+    │   └── kas-2.json
     │
     └── wakaf/
         ├── daftar.json
-        ├── wakaf-2026-01.json
-        └── wakaf-2026-02.json
+        ├── wakaf-1.json
+        └── wakaf-2.json
 ```
 
 ## 2. Mengubah Identitas Masjid
