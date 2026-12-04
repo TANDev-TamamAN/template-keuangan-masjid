@@ -1,0 +1,38 @@
+{
+  "periode": "Wakaf 1 (Januari–Maret 2026)",
+  "saldo_awal": 2000000,
+  "transaksi": [
+    {
+      "no": "1",
+      "tanggal": "05-01-2026",
+      "uraian": "Saldo awal dana wakaf",
+      "masuk": 0,
+      "keluar": 0,
+      "sisa": null
+    },
+    {
+      "no": "2",
+      "tanggal": "11-01-2026",
+      "uraian": "Wakaf dari Hamba Allah",
+      "masuk": 1500000,
+      "keluar": 0,
+      "sisa": null
+    },
+    {
+      "no": "3",
+      "tanggal": "25-01-2026",
+      "uraian": "Wakaf dari keluarga jamaah",
+      "masuk": 750000,
+      "keluar": 0,
+      "sisa": null
+    },
+    {
+      "no": "4",
+      "tanggal": "10-02-2026",
+      "uraian": "Pembelian bahan pembangunan",
+      "masuk": 0,
+      "keluar": 1200000,
+      "sisa": null
+    }
+  ]
+}

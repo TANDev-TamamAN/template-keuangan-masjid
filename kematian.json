@@ -1,0 +1,46 @@
+{
+  "periode": "Dana Kematian Tahun 2026",
+  "saldo_awal": 1000000,
+  "transaksi": [
+    {
+      "no": "1",
+      "tanggal": "04-01-2026",
+      "uraian": "Saldo awal dana kematian",
+      "masuk": 0,
+      "keluar": 0,
+      "sisa": null
+    },
+    {
+      "no": "2",
+      "tanggal": "08-01-2026",
+      "uraian": "Iuran anggota Januari",
+      "masuk": 600000,
+      "keluar": 0,
+      "sisa": null
+    },
+    {
+      "no": "3",
+      "tanggal": "14-01-2026",
+      "uraian": "Santunan keluarga anggota",
+      "masuk": 0,
+      "keluar": 500000,
+      "sisa": null
+    },
+    {
+      "no": "4",
+      "tanggal": "08-02-2026",
+      "uraian": "Iuran anggota Februari",
+      "masuk": 600000,
+      "keluar": 0,
+      "sisa": null
+    },
+    {
+      "no": "5",
+      "tanggal": "18-02-2026",
+      "uraian": "Santunan keluarga anggota",
+      "masuk": 0,
+      "keluar": 750000,
+      "sisa": null
+    }
+  ]
+}

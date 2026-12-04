@@ -1,0 +1,46 @@
+{
+  "periode": "Kas 1 (Januari–Maret 2026)",
+  "saldo_awal": 500000,
+  "transaksi": [
+    {
+      "no": "1",
+      "tanggal": "02-01-2026",
+      "uraian": "Saldo awal periode",
+      "masuk": 0,
+      "keluar": 0,
+      "sisa": null
+    },
+    {
+      "no": "2",
+      "tanggal": "09-01-2026",
+      "uraian": "Infak Jumat",
+      "masuk": 350000,
+      "keluar": 0,
+      "sisa": null
+    },
+    {
+      "no": "3",
+      "tanggal": "12-01-2026",
+      "uraian": "Pembelian alat kebersihan",
+      "masuk": 0,
+      "keluar": 75000,
+      "sisa": null
+    },
+    {
+      "no": "4",
+      "tanggal": "16-01-2026",
+      "uraian": "Infak Jumat",
+      "masuk": 425000,
+      "keluar": 0,
+      "sisa": null
+    },
+    {
+      "no": "5",
+      "tanggal": "20-01-2026",
+      "uraian": "Pembayaran listrik",
+      "masuk": 0,
+      "keluar": 150000,
+      "sisa": null
+    }
+  ]
+}
